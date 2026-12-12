@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Sent">
+
+    <ImageView
+        android:id="@+id/scan_page"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginBottom="40dp"
+        android:foregroundGravity="center"
+        android:src="@drawable/gemini_generated_image_113kkj113kkj113k"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/scan_nav"
+        app:layout_constraintStart_toStartOf="parent"
+        app:tint="#999999"/>
+
+    <TextView
+        android:id="@+id/textView4"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Quét"
+        android:textColor="#999999"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="@+id/scan_page"
+        app:layout_constraintStart_toStartOf="@+id/scan_page"
+        app:layout_constraintTop_toBottomOf="@+id/scan_page" />
+
+    <ImageView
+        android:id="@+id/sent_page"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginBottom="40dp"
+        android:src="@drawable/gemini_generated_image_bomtrzbomtrzbomt"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/scan_nav"
+        app:tint="@color/primary_blue" />
+
+    <TextView
+        android:id="@+id/textView5"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Gửi tin"
+        android:textColor="@color/text_color"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="@+id/sent_page"
+        app:layout_constraintStart_toStartOf="@+id/sent_page"
+        app:layout_constraintTop_toBottomOf="@+id/sent_page" />
+
+    <View
+        android:id="@+id/scan_nav"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:clickable="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/sent_nav"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <View
+        android:id="@+id/sent_nav"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:clickable="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/scan_nav" />
+
+    <TextView
+        android:id="@+id/textView6"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="20dp"
+        android:text="Gửi tin"
+        android:textColor="@color/text_color"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/textView7"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Thiết bị kết nối:"
+        android:textColor="@color/text_color"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="@+id/textView6"
+        app:layout_constraintTop_toBottomOf="@+id/textView6" />
+
+    <TextView
+        android:id="@+id/nameDevice"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:text="deviceName"
+        android:textColor="@color/yellow_light"
+        app:layout_constraintStart_toEndOf="@+id/textView7"
+        app:layout_constraintTop_toTopOf="@+id/textView7" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycleLogs"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="20dp"
+        android:clipToPadding="false"
+        app:layout_constraintBottom_toTopOf="@+id/messageInput"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView7" />
+
+    <EditText
+        android:id="@+id/messageInput"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/sent_background"
+        android:ems="10"
+        android:hint="Nhập tin nhắn.."
+        android:inputType="text"
+        android:padding="8dp"
+        android:textColor="#212121"
+        app:layout_constraintBottom_toBottomOf="@+id/sentButton"
+        app:layout_constraintEnd_toStartOf="@+id/sentButton"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/sentButton" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/sentButton"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="20dp"
+        android:backgroundTint="@color/primary_blue"
+        android:text="Gửi"
+        android:textColor="@color/text_color"
+        app:cornerRadius="8dp"
+        app:layout_constraintBottom_toTopOf="@+id/sent_nav"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
