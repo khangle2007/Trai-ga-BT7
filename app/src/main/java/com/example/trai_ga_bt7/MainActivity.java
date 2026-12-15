@@ -47,6 +47,10 @@ public class MainActivity extends AppCompatActivity {
     private ArrayList<BluetoothDeviceModel> filteredList = new ArrayList<>();
     private String currentFilter = "Tất cả";
 
+    private BluetoothServerManager serverManager;
+
+    private ActivityResultLauncher<String[]> serverPermissionLauncher;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -102,6 +106,28 @@ public class MainActivity extends AppCompatActivity {
             currentFilter = filterOptions[position];
             filterDevices();
         });
+
+        serverPermissionLauncher = registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(), result -> {
+
+                            boolean granted = true;
+
+                            for (Boolean value : result.values()) {
+                                if (!Boolean.TRUE.equals(value)) {
+                                    granted = false;
+                                    break;
+                                }
+                            }
+
+                            if (granted) {
+                                startBluetoothServer();
+                            } else {
+                                Toast.makeText(this, "Cần cấp quyền Bluetooth để sử dụng chức năng này", Toast.LENGTH_LONG
+                                ).show();
+                            }
+                        }
+                );
+
+        requestServerPermissions();
 
         scanManager = new BluetoothScanManager(this, bluetoothAdapter, new BluetoothScanManager.ScanListener() {
 
@@ -343,5 +369,51 @@ public class MainActivity extends AppCompatActivity {
         }
 
         availableAdapter.notifyDataSetChanged();
+    }
+
+    private void requestServerPermissions() {
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+
+            String[] permissions = {
+                    Manifest.permission.BLUETOOTH_CONNECT,
+                    Manifest.permission.BLUETOOTH_ADVERTISE
+            };
+
+            boolean allGranted = true;
+
+            for (String permission : permissions) {
+                if (ContextCompat.checkSelfPermission(
+                        this, permission
+                ) != PackageManager.PERMISSION_GRANTED) {
+
+                    allGranted = false;
+                    break;
+                }
+            }
+
+            if (allGranted) {
+                startBluetoothServer();
+            } else {
+                serverPermissionLauncher.launch(permissions);
+            }
+
+        } else {
+            startBluetoothServer();
+        }
+    }
+
+    private void startBluetoothServer() {
+        serverManager = BluetoothConnectionHolder.serverManager;
+        if (serverManager != null) return;
+
+        serverManager = new BluetoothServerManager(this);
+
+        if (serverManager.startServer()) {
+            BluetoothConnectionHolder.serverManager = serverManager;
+            Toast.makeText(this, "Đang khởi tạo Bluetooth Server", Toast.LENGTH_SHORT).show();
+        } else {
+            Toast.makeText(this, "Không thể khởi tạo Bluetooth Server", Toast.LENGTH_SHORT).show();
+        }
     }
 }

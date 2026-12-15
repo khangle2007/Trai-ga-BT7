@@ -87,19 +87,17 @@ public class Sent extends AppCompatActivity {
     }
 
     private void updateDeviceName() {
-        if (connectionManager != null
-                && connectionManager.getConnectedModel() != null) {
+        BluetoothServerManager server = BluetoothConnectionHolder.serverManager;
+        String name = null;
 
-            deviceName.setText(
-                    connectionManager.getConnectedModel().getName()
-            );
-
-            sentButton.setEnabled(true);
-
-        } else {
-            deviceName.setText("Chưa có thiết bị kết nối");
-            sentButton.setEnabled(false);
+        if (connectionManager != null && connectionManager.getConnectedModel() != null) {
+            name = connectionManager.getConnectedModel().getName();
+        } else if (server != null) {
+            name = server.getClientName();
         }
+
+        deviceName.setText(name != null ? name : "Chưa có thiết bị kết nối");
+        sentButton.setEnabled(name != null);
     }
 
     private void addLog(String content, String name) {
@@ -119,6 +117,15 @@ public class Sent extends AppCompatActivity {
 
         if (message.isEmpty()) {
             messageInput.setError("Hãy nhập tin nhắn");
+            return;
+        }
+
+        BluetoothServerManager server = BluetoothConnectionHolder.serverManager;
+        if ((connectionManager == null || !connectionManager.isConnected())
+                && server != null && server.hasSubscribers()) {
+            server.sendMessage(message);
+            addLog("Đã Gửi: " + message, null);
+            messageInput.setText("");
             return;
         }
 
@@ -148,8 +155,7 @@ public class Sent extends AppCompatActivity {
                 sentButton.removeCallbacks(sendTimeout);
                 sentButton.setAlpha(1f);
 
-                String name = connectionManager.getConnectedModel() != null
-                        ? connectionManager.getConnectedModel().getName() : "";
+                String name = connectionManager.getConnectedModel() != null ? connectionManager.getConnectedModel().getName() : "";
 
                 addLog(name + " | Đã gửi: " + message, name);
 
@@ -162,8 +168,7 @@ public class Sent extends AppCompatActivity {
                 sentButton.removeCallbacks(sendTimeout);
                 sentButton.setAlpha(1f);
 
-                String name = connectionManager.getConnectedModel() != null
-                        ? connectionManager.getConnectedModel().getName() : "";
+                String name = connectionManager.getConnectedModel() != null ? connectionManager.getConnectedModel().getName() : "";
 
                 addLog(name + " | Gửi thất bại: " + message, name);
 
@@ -176,15 +181,25 @@ public class Sent extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
 
-        if (deviceName != null) {
-            updateDeviceName();
+        BluetoothServerManager server = BluetoothConnectionHolder.serverManager;
+        if (server != null) {
+            server.setClientListener(this::updateDeviceName);
+            server.setScreenListener((device, message) -> addLog("Nhận: " + message, null));
         }
+
+        updateDeviceName();
     }
 
     @Override
     protected void onDestroy() {
         if (connectionManager != null) {
             connectionManager.setSendListener(null);
+        }
+
+        BluetoothServerManager server = BluetoothConnectionHolder.serverManager;
+        if (server != null) {
+            server.setClientListener(null);
+            server.setScreenListener(null);
         }
 
         super.onDestroy();

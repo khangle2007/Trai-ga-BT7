@@ -339,8 +339,6 @@ public class BluetoothConnectionManager {
             @Override
             public void onCharacteristicWrite(BluetoothGatt gatt, BluetoothGattCharacteristic characteristic, int status) {
 
-                android.util.Log.d("BLE", "write status=" + status);
-
                 if (gatt != bluetoothGatt) {
                     return;
                 }
